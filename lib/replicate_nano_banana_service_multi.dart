@@ -106,16 +106,14 @@ class ReplicateNanoBananaService {
   ReplicateNanoBananaService({SafePromptFilter? filter})
     : _filter = filter ?? SafePromptFilter(mode: 'strict');
 
-  static const _apiToken = 'r8_OBsVUzS3Ar6ewztIQIe07TEMRTum7Xv3wxMpN';
+  static const _apiToken = 'API_KEY';
   static const _model = 'google/nano-banana';
 
   final _client = http.Client();
   final SafePromptFilter _filter;
 
   /// Builds an optimized prompt for bathroom image-to-image generation.
-  static String buildBathroomPrompt({
-    required Map<String, dynamic> config,
-  }) {
+  static String buildBathroomPrompt({required Map<String, dynamic> config}) {
     final parts = <String>[];
 
     // ── Structure Preservation Prefix ──
@@ -146,7 +144,9 @@ class ReplicateNanoBananaService {
     // ── Fixture Finish ──
     final fixture = config['fixture_finish'] as String?;
     if (fixture != null && fixture.isNotEmpty) {
-      parts.add('All faucets, shower heads, and hardware must have a consistent $fixture finish.');
+      parts.add(
+        'All faucets, shower heads, and hardware must have a consistent $fixture finish.',
+      );
     }
 
     // ── Mirror ──
@@ -169,7 +169,9 @@ class ReplicateNanoBananaService {
 
     final naturalLight = config['natural_light'] as double?;
     if (naturalLight != null) {
-      parts.add('Adjust window light to ${(naturalLight * 100).toInt()}% intensity.');
+      parts.add(
+        'Adjust window light to ${(naturalLight * 100).toInt()}% intensity.',
+      );
     }
 
     // ── Accessories ──
