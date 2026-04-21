@@ -1,10 +1,10 @@
 // lib/features/onboarding/onboarding_screen.dart
-// Bathroom AI — Onboarding Screen (Enhanced Survey for User Retention)
+// Garden AI — Onboarding Screen (Enhanced Survey for User Retention)
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
 import '../home/home_screen.dart';
 import '../../src/constant.dart' show openPaywallFromUserAction;
 
@@ -23,11 +23,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   final TextEditingController _nameCtl = TextEditingController();
   bool _isFinalizing = false;
 
-  // ── 7 Survey questions for bathroom personalization ──
+  // ── 7 Survey questions for garden personalization ──
   final List<_Question> _questions = [
     _Question(
       keyName: 'q_type',
-      title: 'What\'s your bathroom type?',
+      title: 'What\'s your garden type?',
       subtitle: 'We\'ll tailor AI designs to fit your space.',
       icon: Icons.bathtub_rounded,
       accentEmoji: '🛁',
@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     _Question(
       keyName: 'q_goal',
       title: 'What\'s your design goal?',
-      subtitle: 'How would you like to transform your bathroom?',
+      subtitle: 'How would you like to transform your garden?',
       icon: Icons.lightbulb_outline_rounded,
       accentEmoji: '✨',
       options: [
@@ -111,7 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     ),
     _Question(
       keyName: 'q_usage',
-      title: 'How do you use your bathroom?',
+      title: 'How do you use your garden?',
       subtitle: 'Helps us design for your lifestyle.',
       icon: Icons.spa_rounded,
       accentEmoji: '🌊',
@@ -246,7 +246,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                       const SizedBox(width: 10),
                       const Text(
-                        'BATHROOM AI',
+                        'GARDEN AI',
                         style: TextStyle(
                           color: AppColors.textMain,
                           fontSize: 16,
@@ -444,7 +444,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                       const SizedBox(height: 24),
                       const Text(
-                        'Building your personalized bathroom...',
+                        'Building your personalized garden...',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: AppColors.textMain,
@@ -518,14 +518,14 @@ class _IntroPage extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(30),
               child: Image.asset(
-                'assets/images/Core_Modifiers.jpeg',
+                'assets/images/Garden_Modifiers.jpeg',
                 fit: BoxFit.cover,
               ),
             ),
           ),
           const SizedBox(height: 36),
           const Text(
-            'Redesign Your\nBathroom with AI',
+            'Redesign Your\nGarden with AI',
             style: TextStyle(
               color: AppColors.textMain,
               fontSize: 34,
@@ -537,7 +537,7 @@ class _IntroPage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            'Upload a photo and let AI instantly redesign your bathroom — from serene spa to modern luxury.',
+            'Upload a photo and let AI instantly redesign your garden — from serene spa to modern luxury.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
               fontSize: 15.5,
@@ -547,7 +547,7 @@ class _IntroPage extends StatelessWidget {
           ),
           const SizedBox(height: 40),
           ...[
-            (CupertinoIcons.camera, 'Snap a photo of your bathroom'),
+            (CupertinoIcons.camera, 'Snap a photo of your garden'),
             (CupertinoIcons.wand_stars, 'AI generates stunning redesigns'),
             (CupertinoIcons.arrow_down_doc, 'Save & share your favorites'),
           ].map(

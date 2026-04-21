@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/widgets/wave_animated_button.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/widgets/bloom_animated_button.dart';
+import 'package:garden_ai/widgets/nature_glass_container.dart';
 
 class Stage1Import extends StatefulWidget {
   final VoidCallback onNext;
@@ -109,7 +109,7 @@ class _Stage1ImportState extends State<Stage1Import>
           const SizedBox(height: 12),
 
           Text(
-            "Capture or select an image of your bathroom to begin the AI transformation.",
+            "Capture or select an image of your garden to begin the AI transformation.",
             style: TextStyle(
               color: AppColors.textMain.withValues(alpha: 0.5),
               fontSize: 15,
@@ -192,7 +192,7 @@ class _Stage1ImportState extends State<Stage1Import>
 
                 const SizedBox(height: 24),
 
-                WaveAnimatedButton(
+                BloomAnimatedButton(
                   text: "Proceed to Design",
                   icon: Icons.arrow_forward_rounded,
                   onTap: widget.onNext,

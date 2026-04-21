@@ -3,14 +3,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/mock/mock_decor_types.dart';
-import 'package:bathroom_ai/widgets/wave_animated_button.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/mock/mock_garden_styles.dart';
+import 'package:garden_ai/mock/mock_decor_types.dart';
+import 'package:garden_ai/widgets/bloom_animated_button.dart';
 
 class Stage3Customization extends StatefulWidget {
   final List<DecorType> waterTypes;
-  final BathroomStyle? selectedStyle;
+  final GardenStyle? selectedStyle;
   final File? originalImage;
   final Function(DecorType, String, String, double, String) onGenerate;
 
@@ -28,13 +28,13 @@ class Stage3Customization extends StatefulWidget {
 
 class _Stage3CustomizationState extends State<Stage3Customization>
     with TickerProviderStateMixin {
-  String _selectedWall = 'Zellige Tiles';
-  String _selectedVanity = 'Floating Oak';
-  String _selectedFixture = 'Brushed Gold';
-  String _selectedShape = 'Backlit Round'; // Renaming back for UI compatibility
-  String _selectedLighting = 'Morning Spa';
+  String _selectedWall = 'Natural Grass';
+  String _selectedVanity = 'Fountain';
+  String _selectedFixture = 'Flowering Shrubs';
+  String _selectedShape = 'Wooden Bench'; // Renaming back for UI compatibility
+  String _selectedLighting = 'Morning Sun';
   double _naturalLight = 0.85;
-  final Set<String> _selectedAccessories = {'Rain Shower'};
+  final Set<String> _selectedAccessories = {'Bird Feeder'};
   bool _showSummary = false;
   late DecorType _selectedWater;
 
@@ -43,12 +43,11 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   late TextEditingController _promptController;
 
   final List<TileOption> _walls = [
-    const TileOption('Zellige Tiles', Color(0xFFF1F0EB), Icons.grid_4x4_rounded),
-    const TileOption('Subway Tiles', Color(0xFFFFFFFF), Icons.view_comfy_rounded),
-    const TileOption('White Marble', Color(0xFFE5E7EB), Icons.layers_rounded),
-    const TileOption('Raw Concrete', Color(0xFF94A3B8), Icons.texture_rounded),
-    const TileOption('Green Slate', Color(0xFF166534), Icons.window_rounded),
-    const TileOption('Terrazzo', Color(0xFFD4D4D8), Icons.grain_rounded),
+    const TileOption('Natural Grass', Color(0xFF4ADE80), Icons.grass),
+    const TileOption('Stone Pavers', Color(0xFF94A3B8), Icons.grid_on),
+    const TileOption('Gravel Path', Color(0xFFD1D5DB), Icons.scatter_plot),
+    const TileOption('Wood Decking', Color(0xFF8B5A2B), Icons.view_day),
+    const TileOption('Artificial Turf', Color(0xFF22C55E), Icons.sports_golf),
   ];
 
   final List<TileOption> _vanities = [
@@ -67,29 +66,25 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   ];
 
   final List<_ShapeOption> _shapes = [
-    _ShapeOption('Backlit Round', Icons.circle_outlined, "Soft halo glow"),
-    _ShapeOption('Arched Gold', Icons.architecture_rounded, "Classic elegance"),
-    _ShapeOption('Minimalist Frameless', Icons.crop_din_rounded, "Ultra clean look"),
-    _ShapeOption('Medicine Cabinet', Icons.inventory_2_outlined, "Storage focused"),
+    const _ShapeOption('Wooden Bench', Icons.chair, 'Classic seating'),
+    const _ShapeOption('Lounge Chairs', Icons.deck, 'Relaxing sunbeds'),
+    const _ShapeOption('Dining Set', Icons.table_restaurant, 'Outdoor meals'),
+    const _ShapeOption('Hammock', Icons.bed, 'Lazy afternoons'),
   ];
 
   final List<LightingOption> _lighting = [
-    const LightingOption('Morning Spa', Color(0xFFBAE6FD), Icons.wb_sunny_rounded),
-    const LightingOption('Candlelight', Color(0xFFFDE68A), Icons.local_fire_department_rounded),
-    const LightingOption('Bright Daylight', Color(0xFFF1F5F9), Icons.light_mode_rounded),
-    const LightingOption('Evening Glow', Color(0xFFFDBA74), Icons.wb_twilight_rounded),
-    const LightingOption('Neon Accent', Color(0xFFC4B5FD), Icons.auto_awesome_rounded),
+    const LightingOption('Morning Sun', Color(0xFFFEF3C7), Icons.wb_sunny),
+    const LightingOption('Golden Hour', Color(0xFFFDE68A), Icons.wb_twilight),
+    const LightingOption('Twilight', Color(0xFFE0E7FF), Icons.nights_stay),
+    const LightingOption('Overcast', Color(0xFFF3F4F6), Icons.cloud),
   ];
 
   final List<_AccessoryOption> _accessories = [
-    _AccessoryOption('Dual Vanity', Icons.face_rounded, const Color(0xFF9B6FAB)),
-    _AccessoryOption('Heated Floor', Icons.whatshot_rounded, const Color(0xFFF97316)),
-    _AccessoryOption('Steam Shower', Icons.cloud_rounded, const Color(0xFF06B6D4)),
-    _AccessoryOption('Towel Warmer', Icons.dry_cleaning_rounded, const Color(0xFF8B5CF6)),
-    _AccessoryOption('LED Strips', Icons.light_rounded, const Color(0xFFFBBF24)),
-    _AccessoryOption('Indoor Plants', Icons.eco_rounded, const Color(0xFF166534)),
-    _AccessoryOption('Aromatherapy', Icons.spa_rounded, const Color(0xFF10B981)),
-    _AccessoryOption('Rain Shower', Icons.water_rounded, const Color(0xFF0369A1)),
+    const _AccessoryOption('Bird Feeder', Icons.flutter_dash, Color(0xFFF59E0B)),
+    const _AccessoryOption('String Lights', Icons.lightbulb, Color(0xFFFBBF24)),
+    const _AccessoryOption('Garden Gnomes', Icons.face, Color(0xFFEF4444)),
+    const _AccessoryOption('Wind Chimes', Icons.music_note, Color(0xFF6366F1)),
+    const _AccessoryOption('Stepping Stones', Icons.circle, Color(0xFF94A3B8)),
   ];
 
   @override
@@ -116,7 +111,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         ? "high-end fixtures"
         : _selectedAccessories.join(", ");
 
-    return "A luxury $styleStr bathroom interior. "
+    return "A luxury $styleStr garden interior. "
         "Walls: elegant $_selectedWall. "
         "Vanity: $_selectedVanity with a $_selectedShape mirror. "
         "All hardware and faucets: high-end $_selectedFixture finish. "
@@ -196,7 +191,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
               color: Color(0xFF1E293B),
             ),
             decoration: InputDecoration(
-              hintText: "Describe your dream bathroom...",
+              hintText: "Describe your dream garden...",
               hintStyle: TextStyle(color: Colors.grey[400]),
               border: InputBorder.none,
               contentPadding: EdgeInsets.zero,
@@ -370,7 +365,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
             const Positioned(
               bottom: 40,
               child: Text(
-                "Your Original Bathroom",
+                "Your Original Garden",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -394,7 +389,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Customize\nYour Bathroom",
+                  "Customize\nYour Garden",
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -670,7 +665,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // ============ MIRROR TYPE ============
         _buildSection(
           icon: Icons.architecture_rounded,
-          title: "Mirror Style",
+          title: "Furniture",
           subtitle: _selectedShape,
           child: SizedBox(
             height: 108,
@@ -752,7 +747,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // ============ ACCESSORIES ============
         _buildSection(
           icon: Icons.extension_rounded,
-          title: "Bathroom Luxury Details",
+          title: "Garden Luxury Details",
           subtitle: "${_selectedAccessories.length} selected",
           child: _buildAccessoriesGrid(),
         ),
@@ -762,7 +757,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         // Review & Generate Button
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: WaveAnimatedButton(
+          child: BloomAnimatedButton(
             text: "Review & Generate",
             icon: Icons.preview_rounded,
             onTap: () {
@@ -1106,8 +1101,8 @@ class _Stage3CustomizationState extends State<Stage3Customization>
         const SizedBox(height: 28),
 
         // Generate Button
-        WaveAnimatedButton(
-          text: "Generate Bathroom AI",
+        BloomAnimatedButton(
+          text: "Generate Garden AI",
           icon: Icons.auto_awesome_rounded,
           onTap: () {
             HapticFeedback.heavyImpact();
@@ -1309,7 +1304,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
   }
 
   // ============================================================
-  // DEPTH SELECTOR (Removed/Hidden as Not Applicable to Bathroom)
+  // DEPTH SELECTOR (Removed/Hidden as Not Applicable to Garden)
   // ============================================================
   Widget _buildDepthSelector() {
     return const SizedBox.shrink();
@@ -1800,7 +1795,7 @@ class _Stage3CustomizationState extends State<Stage3Customization>
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              "$_selectedVanity Bathroom",
+                              "$_selectedVanity Garden",
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: 18,

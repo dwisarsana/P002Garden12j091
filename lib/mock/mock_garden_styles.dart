@@ -1,10 +1,10 @@
-class BathroomStyle {
+class GardenStyle {
   final String id;
   final String name;
   final String description;
   final String imageUrl;
 
-  const BathroomStyle({
+  const GardenStyle({
     required this.id,
     required this.name,
     required this.description,
@@ -12,59 +12,59 @@ class BathroomStyle {
   });
 }
 
-const List<BathroomStyle> mockBathroomStyles = [
-  BathroomStyle(
+const List<GardenStyle> mockGardenStyles = [
+  GardenStyle(
     id: 'modern_spa',
     name: 'Modern Spa',
     description: 'Crisp white marble, floating vanity, and serene minimalism.',
-    imageUrl: 'assets/images/Modern_Spa.jpeg',
+    imageUrl: 'assets/images/Modern_Minimalist.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'japanese_onsen',
     name: 'Japanese Onsen',
     description: 'Natural hinoki wood, stone soaking tub, and zen stillness.',
-    imageUrl: 'assets/images/Japanese_Onsen.jpeg',
+    imageUrl: 'assets/images/Japanese_Zen.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'nordic_retreat',
     name: 'Nordic Retreat',
     description: 'Light oak, matte fixtures, and hygge warmth in every detail.',
-    imageUrl: 'assets/images/Nordic_Retreat.jpeg',
+    imageUrl: 'assets/images/English_Cottage.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'marble_luxury',
     name: 'Marble Luxury',
     description: 'Carrara marble, gold fixtures, and opulent five-star elegance.',
-    imageUrl: 'assets/images/Marble_Luxury.jpeg',
+    imageUrl: 'assets/images/French_Formal.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'industrial_edge',
     name: 'Industrial Edge',
     description: 'Concrete walls, matte black hardware, and raw urban character.',
-    imageUrl: 'assets/images/Industrial_Edge.jpeg',
+    imageUrl: 'assets/images/Mediterranean_Courtyard.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'tropical_oasis',
     name: 'Tropical Oasis',
     description: 'Natural stone, lush plants, and an open resort-style sanctuary.',
-    imageUrl: 'assets/images/Tropical_Oasis.jpeg',
+    imageUrl: 'assets/images/Tropical_Paradise.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'bohemian_luxe',
     name: 'Bohemian Luxe',
     description: 'Eclectic textures, warm artisan details, and lived-in charm.',
-    imageUrl: 'assets/images/Bohemian_Luxe.jpeg',
+    imageUrl: 'assets/images/Desert_Oasis.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'french_boudoir',
     name: 'French Boudoir',
     description: 'Romantic vintage elegance with ornate details and classic luxury.',
-    imageUrl: 'assets/images/French_Boudoir.jpeg',
+    imageUrl: 'assets/images/Wildflower_Meadow.jpeg',
   ),
-  BathroomStyle(
+  GardenStyle(
     id: 'japandi_zen',
     name: 'Japandi Zen',
     description: 'Perfect fusion of Japanese minimalism and Scandinavian warmth.',
-    imageUrl: 'assets/images/Japandi_Zen.jpeg',
+    imageUrl: 'assets/images/Urban_Rooftop.jpeg',
   ),
 ];
