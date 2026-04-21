@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:bathroom_ai/core/storage/storage_service.dart';
-import 'package:bathroom_ai/core/theme/app_theme.dart';
-import 'package:bathroom_ai/features/splash/splash_screen.dart';
-import 'package:bathroom_ai/src/constant.dart';
+import 'package:garden_ai/core/storage/storage_service.dart';
+import 'package:garden_ai/core/theme/app_theme.dart';
+import 'package:garden_ai/features/splash/splash_screen.dart';
+import 'package:garden_ai/src/constant.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,21 +26,21 @@ void main() async {
     ),
   );
 
-  runApp(const BathroomAIApp());
+  runApp(const GardenAIApp());
 }
 
-class BathroomAIApp extends StatefulWidget {
-  const BathroomAIApp({super.key});
+class GardenAIApp extends StatefulWidget {
+  const GardenAIApp({super.key});
 
   static void toggleTheme(BuildContext context) {
-    context.findAncestorStateOfType<_BathroomAIAppState>()?.toggleTheme();
+    context.findAncestorStateOfType<_GardenAIAppState>()?.toggleTheme();
   }
 
   @override
-  State<BathroomAIApp> createState() => _BathroomAIAppState();
+  State<GardenAIApp> createState() => _GardenAIAppState();
 }
 
-class _BathroomAIAppState extends State<BathroomAIApp> {
+class _GardenAIAppState extends State<GardenAIApp> {
   ThemeMode _themeMode = ThemeMode.light;
 
   @override
@@ -66,7 +66,7 @@ class _BathroomAIAppState extends State<BathroomAIApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bathroom AI',
+      title: 'Garden AI',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,

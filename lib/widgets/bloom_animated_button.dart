@@ -1,10 +1,10 @@
-// lib/widgets/wave_animated_button.dart
+// lib/widgets/bloom_animated_button.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
 
-class WaveAnimatedButton extends StatefulWidget {
+class BloomAnimatedButton extends StatefulWidget {
   final String text;
   final VoidCallback onTap;
   final bool isFloating;
@@ -13,7 +13,7 @@ class WaveAnimatedButton extends StatefulWidget {
   final double? width;
   final Color? color;
 
-  const WaveAnimatedButton({
+  const BloomAnimatedButton({
     super.key,
     required this.text,
     required this.onTap,
@@ -25,10 +25,10 @@ class WaveAnimatedButton extends StatefulWidget {
   });
 
   @override
-  State<WaveAnimatedButton> createState() => _WaveAnimatedButtonState();
+  State<BloomAnimatedButton> createState() => _BloomAnimatedButtonState();
 }
 
-class _WaveAnimatedButtonState extends State<WaveAnimatedButton>
+class _BloomAnimatedButtonState extends State<BloomAnimatedButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;

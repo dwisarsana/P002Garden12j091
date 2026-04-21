@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/features/production/production_flow.dart';
-import 'package:bathroom_ai/features/history/history_screen.dart';
-import 'package:bathroom_ai/features/settings/settings_screen.dart';
-import 'package:bathroom_ai/mock/mock_bathroom_styles.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
-import 'package:bathroom_ai/widgets/atmospheric_background.dart';
-import 'package:bathroom_ai/widgets/infinity_comparison_slider.dart';
-import 'package:bathroom_ai/widgets/wave_animated_button.dart';
-import 'package:bathroom_ai/src/constant.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/features/production/production_flow.dart';
+import 'package:garden_ai/features/history/history_screen.dart';
+import 'package:garden_ai/features/settings/settings_screen.dart';
+import 'package:garden_ai/mock/mock_garden_styles.dart';
+import 'package:garden_ai/widgets/nature_glass_container.dart';
+import 'package:garden_ai/widgets/atmospheric_background.dart';
+import 'package:garden_ai/widgets/infinity_comparison_slider.dart';
+import 'package:garden_ai/widgets/bloom_animated_button.dart';
+import 'package:garden_ai/src/constant.dart';
 import 'dart:ui';
 
 class HomeScreen extends StatefulWidget {
@@ -241,8 +241,8 @@ class _HomeScreenState extends State<HomeScreen>
             children: [
               InfinityComparisonSlider(
                 height: 380,
-                beforeImage: Image.asset('assets/images/Before.jpeg', fit: BoxFit.cover),
-                afterImage: Image.asset('assets/images/after.jpeg', fit: BoxFit.cover),
+                beforeImage: Image.asset('assets/images/Garden_Before.jpeg', fit: BoxFit.cover),
+                afterImage: Image.asset('assets/images/Garden_After.jpeg', fit: BoxFit.cover),
               ),
               // Floating Badge
               Positioned(
@@ -322,9 +322,9 @@ class _HomeScreenState extends State<HomeScreen>
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: mockBathroomStyles.length,
+        itemCount: mockGardenStyles.length,
         itemBuilder: (context, index) {
-          final style = mockBathroomStyles[index];
+          final style = mockGardenStyles[index];
           return Container(
             width: 190,
             margin: const EdgeInsets.only(right: 20),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:bathroom_ai/core/constants/app_colors.dart';
-import 'package:bathroom_ai/widgets/aqua_glass_container.dart';
+import 'package:garden_ai/core/constants/app_colors.dart';
+import 'package:garden_ai/widgets/nature_glass_container.dart';
 
 class WaterShimmerCard extends StatelessWidget {
   final double width;
